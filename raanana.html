@@ -855,7 +855,7 @@ section[id],form[id]{scroll-margin-top:96px}
         </ul>
         </div>
       </div>
-      <form class="leadcard" id="quickForm" novalidate aria-labelledby="lc-title">
+      <form class="leadcard" id="quickForm" data-source="הצעת מחיר מהירה" novalidate aria-labelledby="lc-title">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <div class="lc-head">
           <div class="lc-badge">חינם · ללא התחייבות · תוך 30 דקות</div>
@@ -1004,13 +1004,14 @@ section[id],form[id]{scroll-margin-top:96px}
             </div>
           </fieldset>
         </div>
-        <form class="result" id="calcForm" novalidate>
+        <form class="result" id="calcForm" data-source="מחשבון מחיר" novalidate>
+          <input type="hidden" name="details" id="c-details">
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <h3>ההערכה שלכם</h3>
           <div class="range num locked" id="range" aria-live="polite">2,900–3,800 ש"ח</div>
           <div class="sum" id="calcSum">4 חדרים · מרוהטת · קירות בלבד</div>
           <label>טלפון לקבלת המחיר
-            <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right">
+            <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right">
           </label>
           <button class="btn btn-accent" type="submit">הציגו לי את המחיר</button>
           <div class="rmsg" id="c-msg" hidden></div>
@@ -1231,7 +1232,7 @@ section[id],form[id]{scroll-margin-top:96px}
         <p class="mail-line"><b>דוא"ל:</b> <a href="mailto:yonatanzeva@gmail.com" dir="ltr">yonatanzeva@gmail.com</a></p>
         <p class="hours"><b>שעות פעילות:</b> ראשון–חמישי 7:30–20:00 · שישי עד 12:00 · שבת סגור</p>
       </div>
-      <form class="lead" id="leadForm" novalidate>
+      <form class="lead" id="leadForm" data-source="טופס יצירת קשר" novalidate>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
         <label>שם<input id="f-name" name="name" autocomplete="name" required placeholder="שם מלא"></label>
         <label>טלפון<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="050-0000000" dir="ltr" style="text-align:right"></label>
@@ -1431,6 +1432,7 @@ section[id],form[id]{scroll-margin-top:96px}
     if(val('dark')==='1')parts.push('כהה לבהיר');
     if(doors)parts.push(doors+' דלתות');
     document.getElementById('calcSum').textContent=parts.join(' · ');
+    document.getElementById('c-details').value=parts.join(' · ')+' | '+fmt(lo)+'–'+fmt(hi)+' ש"ח';
   }
   document.querySelectorAll('.qs input').forEach(function(i){i.addEventListener('change',calc)});
   document.getElementById('doorPlus').addEventListener('click',function(){if(doors<10){doors++;dOut.textContent=doors;calc()}});
