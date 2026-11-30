@@ -275,7 +275,6 @@ fieldset.q{border:0;margin:0;padding:0;min-width:0}
 .result{position:sticky;top:90px;background:var(--navy);color:#fff;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:14px}
 .result h3{color:#fff}
 .result .range{font-family:var(--font-display);font-size:clamp(30px,4vw,40px);line-height:1.1;direction:rtl}
-.result .range.locked{filter:blur(9px);user-select:none}
 .result .sum{font-size:15px;color:#cfd8ea}
 .result label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:15px;color:#e5ebf6}
 .result input{font:inherit;font-size:17px;padding:11px 13px;border:0;border-radius:8px;background:#fff;color:#1a2233;width:100%}
@@ -955,7 +954,7 @@ section[id],form[id]{scroll-margin-top:96px}
       <div class="sec-head">
         <div class="eyebrow">מחשבון מחיר</div>
         <h2>כמה יעלה לצבוע את הדירה שלכם?</h2>
-        <p>ענו על חמש שאלות קצרות וקבלו טווח מחיר. השאירו טלפון, ויהונתן יחזור אליכם עם מחיר סופי.</p>
+        <p>ענו על חמש שאלות קצרות וקבלו טווח מחיר מיד.</p>
       </div>
       <div class="calc">
         <div class="qs">
@@ -994,19 +993,12 @@ section[id],form[id]{scroll-margin-top:96px}
             </div>
           </fieldset>
         </div>
-        <form class="result" id="calcForm" data-source="מחשבון מחיר" novalidate>
-          <input type="hidden" name="details" id="c-details">
-          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+        <div class="result" id="calcResult">
           <h3>ההערכה שלכם</h3>
-          <div class="range num locked" id="range" aria-live="polite">2,900–3,800 ש"ח</div>
+          <div class="range num" id="range" aria-live="polite">2,900–3,800 ש"ח</div>
           <div class="sum" id="calcSum">4 חדרים · מרוהטת · קירות בלבד</div>
-          <label>טלפון לקבלת המחיר
-            <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right">
-          </label>
-          <button class="btn btn-accent" type="submit">הציגו לי את המחיר</button>
-          <div class="rmsg" id="c-msg" hidden></div>
-          <div class="fine">ההערכה מבוססת על המחירון. המחיר הסופי נקבע בביקור בבית, ולא משתנה אחרי שנחתם.</div>
-        </form>
+          <div class="fine">ההערכה מבוססת על המחירון. המחיר הסופי נסגר לפני תחילת העבודה ולא משתנה.</div>
+        </div>
       </div>
     </div>
   </section>
@@ -1427,24 +1419,11 @@ section[id],form[id]{scroll-margin-top:96px}
     if(val('dark')==='1')parts.push('כהה לבהיר');
     if(doors)parts.push(doors+' דלתות');
     document.getElementById('calcSum').textContent=parts.join(' · ');
-    document.getElementById('c-details').value=parts.join(' · ')+' | '+fmt(lo)+'–'+fmt(hi)+' ש"ח';
   }
   document.querySelectorAll('.qs input').forEach(function(i){i.addEventListener('change',calc)});
   document.getElementById('doorPlus').addEventListener('click',function(){if(doors<10){doors++;dOut.textContent=doors;calc()}});
   document.getElementById('doorMinus').addEventListener('click',function(){if(doors>0){doors--;dOut.textContent=doors;calc()}});
   calc();
-  var cf=document.getElementById('calcForm'),cm=document.getElementById('c-msg');
-  cf.addEventListener('submit',function(e){
-    e.preventDefault();cm.hidden=false;
-    if(!okPhone(document.getElementById('c-phone').value)){cm.textContent='נא למלא מספר טלפון תקין כדי לראות את המחיר.';return}
-    document.getElementById('range').classList.remove('locked');
-    cm.textContent='שולחים...';busy(cf,true);
-    sendLead(cf,'מחשבון מחיר',{'טלפון':document.getElementById('c-phone').value.trim(),'פרטי הדירה':document.getElementById('calcSum').textContent,'הערכת מחיר':document.getElementById('range').textContent}).then(function(){
-      cm.textContent='זה הטווח שלכם. יהונתן יחזור אליכם עם מחיר סופי.';
-    },function(){
-      cm.textContent='זה הטווח שלכם, אבל הפרטים לא נשלחו. התקשרו אלינו: 053-619-4330';
-    }).then(function(){busy(cf,false)});
-  });
 
   var b=document.getElementById('copyPhone');
   b.addEventListener('click',function(){
