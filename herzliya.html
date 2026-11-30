@@ -804,13 +804,13 @@ section[id],form[id]{scroll-margin-top:96px}
 /* ---- floating call + WhatsApp buttons (desktop/tablet; phones use the bottom call bar) ---- */
 .float-cta{display:none}
 @media (min-width:761px){
-  .float-cta{display:flex;flex-direction:column;gap:12px;position:fixed;z-index:45;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+  .float-cta{display:flex;flex-direction:column;gap:12px;position:fixed;z-index:45;left:max(13px,env(safe-area-inset-left,0px));bottom:calc(88px + env(safe-area-inset-bottom,0px))}
   .float-cta a{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;border:3px solid #fff;box-shadow:0 10px 24px rgba(12,31,64,.3);transition:transform .15s ease}
   .float-cta a:hover{transform:scale(1.07)}
   .float-cta svg{width:28px;height:28px}
   .float-cta .fc-call{background:var(--accent)}
   .float-cta .fc-wa{background:#25d366}
-  .float-cta .fc-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--navy);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;border-radius:999px;padding:6px 14px;opacity:0;pointer-events:none;transition:opacity .15s ease}
+  .float-cta .fc-tip{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--navy);color:#fff;font-weight:800;font-size:15px;white-space:nowrap;border-radius:999px;padding:6px 14px;opacity:0;pointer-events:none;transition:opacity .15s ease}
   .float-cta a:hover .fc-tip,.float-cta a:focus-visible .fc-tip{opacity:1}
 }
 @media (prefers-reduced-motion:reduce){.float-cta a,.float-cta .fc-tip{transition:none}.float-cta a:hover{transform:none}}
@@ -848,7 +848,7 @@ section[id],form[id]{scroll-margin-top:96px}
           <div class="badges">
                         <div class="avail"><span class="pulse" aria-hidden="true"></span>זמינות מהיום למחר</div>
           </div>
-          <h1><span class="brandline">צבע ביתך<span class="city-in"> בהרצליה</span></span><span class="hl"><mark class="cheap">צביעת דירה בזול</mark>, נקייה, בזמן ובלי הפתעות.</span></h1>
+          <h1><span class="brandline">יהונתן הצבעי<span class="city-in"> בהרצליה</span></span><span class="hl"><mark class="cheap">צביעת דירה בזול</mark>, נקייה, בזמן ובלי הפתעות.</span></h1>
           <div class="pricechip"><b>מ־1,600 ש"ח</b><span>צביעת דירה בזול, כולל חומרים</span></div>
         </div>
         <div class="hero-rest">
