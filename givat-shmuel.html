@@ -879,16 +879,7 @@ section[id],form[id]{scroll-margin-top:96px}
           <input id="q-name" name="name" autocomplete="name" placeholder="לדוגמה: משה כהן">
           <label for="q-phone">טלפון</label>
           <input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr">
-          <div class="lc-row">
-            <div>
-              <label for="q-city">עיר</label>
-              <select id="q-city" name="city"><option>בני ברק</option><option>רמת גן</option><option>הרצליה</option><option>פתח תקווה</option><option>תל אביב</option><option>חולון</option><option>קריית אונו</option><option selected>גבעת שמואל</option><option>ראשון לציון</option><option>רעננה</option><option>אחר</option></select>
-            </div>
-            <div>
-              <label for="q-rooms">חדרים</label>
-              <select id="q-rooms" name="rooms"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6+</option></select>
-            </div>
-          </div>
+          <input type="hidden" name="city" id="q-city" value="גבעת שמואל">
           <button class="btn btn-accent" type="submit">קבלו הצעת מחיר תוך 30 דקות</button>
           <div class="qmsg" id="q-msg" hidden></div>
           <p class="legal-note">בשליחת הטופס אתם מסכימים ל<button type="button" class="linkbtn" data-open="dlg-privacy">מדיניות הפרטיות</button></p>
@@ -1418,7 +1409,7 @@ section[id],form[id]{scroll-margin-top:96px}
     e.preventDefault();qm.hidden=false;
     if(!okPhone(document.getElementById('q-phone').value)){qm.style.color='#ffb27d';qm.textContent='נא למלא מספר טלפון תקין.';return}
     qm.style.color='';qm.textContent='שולחים...';busy(qf,true);
-    sendLead(qf,'טופס הצעת מחיר מהירה',{'שם':document.getElementById('q-name').value.trim(),'טלפון':document.getElementById('q-phone').value.trim(),'עיר':document.getElementById('q-city').value,'חדרים':document.getElementById('q-rooms').value}).then(function(){
+    sendLead(qf,'טופס הצעת מחיר מהירה',{'שם':document.getElementById('q-name').value.trim(),'טלפון':document.getElementById('q-phone').value.trim(),'עיר':(document.getElementById('q-city')||{}).value||''}).then(function(){
       qm.style.color='';qm.textContent='תודה! יהונתן יחזור אליכם עם הצעת מחיר תוך 30 דקות.';qf.reset();
     },function(){
       qm.style.color='#ffb27d';qm.textContent=FAIL;
